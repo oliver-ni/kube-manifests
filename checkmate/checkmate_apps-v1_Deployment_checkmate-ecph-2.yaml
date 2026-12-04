@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkmate-ecph-2
+  namespace: checkmate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checkmate-ecph-2
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: checkmate-ecph-2
+    spec:
+      containers:
+      - env:
+        - name: CHECKMATE_HOSTNAME
+          value: ecph-2.hfym.co
+        - name: POSTGRES_DB
+          valueFrom:
+            secretKeyRef:
+              key: dbname
+              name: checkmate-ecph-2-postgres-app
+        - name: POSTGRES_HOST
+          valueFrom:
+            secretKeyRef:
+              key: host
+              name: checkmate-ecph-2-postgres-app
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: checkmate-ecph-2-postgres-app
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: checkmate-ecph-2-postgres-app
+        - name: REDIS_HOST
+          value: checkmate-ecph-2-redis
+        image: ghcr.io/oliver-ni/checkmate:3319364738e7d3d68803de650696a8a0feb47ebf
+        livenessProbe:
+          tcpSocket:
+            port: 8000
+        name: checkmate
+        ports:
+        - containerPort: 8000
+        readinessProbe:
+          tcpSocket:
+            port: 8000
+        volumeMounts:
+        - mountPath: /app/SECRETS.yaml
+          name: secrets
+          subPath: SECRETS.yaml
+        - mountPath: /app/credentials/drive-credentials.json
+          name: secrets
+          subPath: drive-credentials.json
+      imagePullSecrets:
+      - name: ghcr-auth
+      initContainers:
+      - command:
+        - /app/backend/manage.py
+        - migrate
+        env:
+        - name: CHECKMATE_HOSTNAME
+          value: ecph-2.hfym.co
+        - name: POSTGRES_DB
+          valueFrom:
+            secretKeyRef:
+              key: dbname
+              name: checkmate-ecph-2-postgres-app
+        - name: POSTGRES_HOST
+          valueFrom:
+            secretKeyRef:
+              key: host
+              name: checkmate-ecph-2-postgres-app
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: checkmate-ecph-2-postgres-app
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: checkmate-ecph-2-postgres-app
+        - name: REDIS_HOST
+          value: checkmate-ecph-2-redis
+        image: ghcr.io/oliver-ni/checkmate:3319364738e7d3d68803de650696a8a0feb47ebf
+        name: migrate
+        volumeMounts:
+        - mountPath: /app/SECRETS.yaml
+          name: secrets
+          subPath: SECRETS.yaml
+        - mountPath: /app/credentials/drive-credentials.json
+          name: secrets
+          subPath: drive-credentials.json
+      volumes:
+      - name: secrets
+        secret:
+          secretName: checkmate-ecph-2

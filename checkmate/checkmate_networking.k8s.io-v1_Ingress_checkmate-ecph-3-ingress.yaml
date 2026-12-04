@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+  name: checkmate-ecph-3-ingress
+  namespace: checkmate
+spec:
+  rules:
+  - host: ecph-3.hfym.co
+    http:
+      paths:
+      - backend:
+          service:
+            name: checkmate-ecph-3
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  tls:
+  - hosts:
+    - ecph-3.hfym.co
+    secretName: checkmate-ecph-3-ingress-tls

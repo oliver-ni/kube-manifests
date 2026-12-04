@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkmate-ecph-2
+  namespace: checkmate
+spec:
+  ports:
+  - port: 80
+    targetPort: 8000
+  selector:
+    app: checkmate-ecph-2

@@ -1,0 +1,13 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: checkmate-ecph-2-redis
+  namespace: checkmate
+spec:
+  endpointSelector:
+    matchLabels:
+      app: checkmate-ecph-2-redis
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        app: checkmate-ecph-2

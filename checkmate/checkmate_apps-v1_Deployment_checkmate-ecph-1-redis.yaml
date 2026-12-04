@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkmate-ecph-1-redis
+  namespace: checkmate
+spec:
+  selector:
+    matchLabels:
+      app: checkmate-ecph-1-redis
+  template:
+    metadata:
+      labels:
+        app: checkmate-ecph-1-redis
+    spec:
+      containers:
+      - args:
+        - --bind
+        - '::'
+        - --protected-mode
+        - 'no'
+        image: redis:8.4.0
+        name: redis
+        ports:
+        - containerPort: 6379
