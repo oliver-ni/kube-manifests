@@ -4,7 +4,7 @@ let
   # One instance per team: Checkmate holds a single hunt and a single puzzle list.
   teams = [ "ecph-1" "ecph-2" "ecph-3" ];
   host = team: "${team}.hfym.co";
-  image = "ghcr.io/oliver-ni/checkmate:d24d6a2e57a49507c45ed277d2c86acfb0ff0c1e";
+  image = "ghcr.io/oliver-ni/checkmate:35614beb8fcba45bf6dd6108a2b1c46cb8ff239c";
 
   instance = team:
     let
