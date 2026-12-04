@@ -41,7 +41,7 @@ spec:
               name: checkmate-ecph-1-postgres-app
         - name: REDIS_HOST
           value: checkmate-ecph-1-redis
-        image: ghcr.io/oliver-ni/checkmate:35614beb8fcba45bf6dd6108a2b1c46cb8ff239c
+        image: ghcr.io/oliver-ni/checkmate:af429ed0c08a5e4f4c3a562851433ac553ea2a05
         livenessProbe:
           tcpSocket:
             port: 8000
@@ -89,7 +89,7 @@ spec:
               name: checkmate-ecph-1-postgres-app
         - name: REDIS_HOST
           value: checkmate-ecph-1-redis
-        image: ghcr.io/oliver-ni/checkmate:35614beb8fcba45bf6dd6108a2b1c46cb8ff239c
+        image: ghcr.io/oliver-ni/checkmate:af429ed0c08a5e4f4c3a562851433ac553ea2a05
         name: migrate
         volumeMounts:
         - mountPath: /app/SECRETS.yaml
