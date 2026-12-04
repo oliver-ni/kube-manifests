@@ -50,6 +50,12 @@ let
         ports = [{ port = 6379; }];
       };
 
+      # Redis has no password, so only this team's Checkmate pod may reach it.
+      "cilium.io/v2".CiliumNetworkPolicy."${name}-redis".spec = {
+        endpointSelector.matchLabels.app = "${name}-redis";
+        ingress = [{ fromEndpoints = [{ matchLabels.app = name; }]; }];
+      };
+
       "apps/v1".Deployment.${name}.spec = {
         # Celery beat and the channels master worker run inside the pod and must be single.
         replicas = 1;
