@@ -65,6 +65,7 @@ in
 
   namespaces.lemon.resources = {
     "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
+    "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
   };
 
   namespaces.toraora.resources = {
