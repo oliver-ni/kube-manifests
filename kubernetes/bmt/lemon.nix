@@ -68,6 +68,11 @@ in
       };
     };
 
+    v1.Secret.ghcr-auth = {
+      type = "kubernetes.io/dockerconfigjson";
+      stringData.".dockerconfigjson" = "";
+    };
+
     v1.ConfigMap.lemon.data = {
       APP_NAME = "Lemon";
       APP_ICON = "/logo.png";
