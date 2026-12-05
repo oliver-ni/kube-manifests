@@ -1,0 +1,13 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: lemon-postgres
+  namespace: lemon
+spec:
+  bootstrap:
+    initdb:
+      database: proctor
+  imageName: ghcr.io/cloudnative-pg/postgresql:17
+  instances: 1
+  storage:
+    size: 8Gi

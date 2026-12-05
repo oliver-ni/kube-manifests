@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  APP_ICON: /logo.png
+  APP_NAME: Lemon
+  GOOGLE_CLIENT_ID: 1017841796593-36c550q89d5sqtst13p2ufjf9076kkis.apps.googleusercontent.com
+kind: ConfigMap
+metadata:
+  name: lemon
+  namespace: lemon
