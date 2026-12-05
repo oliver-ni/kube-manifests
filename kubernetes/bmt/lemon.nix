@@ -79,13 +79,6 @@ in
       GOOGLE_CLIENT_ID = "1017841796593-36c550q89d5sqtst13p2ufjf9076kkis.apps.googleusercontent.com";
     };
 
-    v1.Secret.lemon.stringData = {
-      ROOM_PASSWORD = "";
-      ADMIN_EMAILS = "";
-      CONTESTDOJO_API_TOKEN = "";
-      CONTESTDOJO_EVENT_ID = "";
-    };
-
     v1.Service.lemon.spec = {
       selector.app = "lemon";
       ports = [{
