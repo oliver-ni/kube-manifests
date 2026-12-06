@@ -13,7 +13,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 3f38be0dbcc54932d0e1622ad07e37423b433f0feea57f74f5d19a73ef442ef1
+        checksum/config: 021721526acc59d47089b801695366601bc7dd8a59c1b3551950c6b7438e5a82
       labels:
         app: dex
     spec:
@@ -25,6 +25,8 @@ spec:
         envFrom:
         - secretRef:
             name: dex
+        - secretRef:
+            name: dex-clients
         image: ghcr.io/dexidp/dex:v2.46.1
         name: dex
         ports:
