@@ -13,7 +13,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 021721526acc59d47089b801695366601bc7dd8a59c1b3551950c6b7438e5a82
+        checksum/config: 4496b070d3f0975abc32fecb7d035a658b946a882172ad9a5057e4fec06b5996
       labels:
         app: dex
     spec:
@@ -42,19 +42,14 @@ spec:
           name: dex-config
           readOnly: true
           subPath: config.yaml
-      - command:
-        - python
-        - /app/userinfo.py
-        env:
+      - env:
         - name: DISCORD_GUILD_ID
           value: '786701065856221205'
-        image: python:3.13-alpine
+        image: ghcr.io/berkeleymt/id.berkeley.mt:latest
+        imagePullPolicy: Always
         name: discord-userinfo
-        volumeMounts:
-        - mountPath: /app/userinfo.py
-          name: dex-config
-          readOnly: true
-          subPath: userinfo.py
+      imagePullSecrets:
+      - name: ghcr-auth
       securityContext:
         fsGroup: 1001
         runAsGroup: 1001
