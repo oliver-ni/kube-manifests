@@ -9,3 +9,21 @@
 "guts:admin" = [
   "1560547774196355072", # Guts Site Admin
 ]
+
+# Lemon's staff roles (admin, pm, to there). Admin sees every tab. Lemon does
+# not read lemon:proctor yet: proctors still share a password.
+"lemon:admin" = [
+  "1578929441487323259", # Lemon Admin
+]
+
+"lemon:proctor-manager" = [
+  "1038022965691957298", # Proctor Manager
+]
+
+"lemon:test-organizer" = [
+  "1075232739130867722", # Test Organizer
+]
+
+"lemon:proctor" = [
+  "837745835600511016", # Proctor
+]
