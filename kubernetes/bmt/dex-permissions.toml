@@ -1,63 +1,52 @@
-# What apps check for in the `groups` claim, and who in the BMT server has each
-# one: members with any of the `roles`, and the `users` listed by Discord ID.
-# Several permissions can share a role.
+# What apps check for in the `groups` claim, and the Discord roles in the BMT
+# server that grant each one. Any one of the roles is enough; several
+# permissions can share a role.
 
 # Opens id.berkeley.mt/admin.
-["id:admin"]
-users = [
-  "398686833153933313", # Oliver
+"id:admin" = [
+  "786705389822541825", # Discord Admin
 ]
 
-["webview:access"]
-roles = [
+"webview:access" = [
   "1532248559892566016", # Webview Access
 ]
 
-["guts:admin"]
-roles = [
+"guts:admin" = [
   "1560547774196355072", # Guts Site Admin
 ]
 
 # Lemon's staff roles (admin, pm, to there). Admin sees every tab. Lemon does
 # not read lemon:proctor yet: proctors still share a password.
-["lemon:admin"]
-roles = [
+"lemon:admin" = [
   "1578929441487323259", # Lemon Admin
 ]
 
-["lemon:proctor-manager"]
-roles = [
+"lemon:proctor-manager" = [
   "1038022965691957298", # Proctor Manager
 ]
 
-["lemon:test-organizer"]
-roles = [
+"lemon:test-organizer" = [
   "1075232739130867722", # Test Organizer
 ]
 
-["lemon:proctor"]
-roles = [
+"lemon:proctor" = [
   "837745835600511016", # Proctor
 ]
 
 # live.berkeley.mt and volunteers.berkeley.mt. Neither app reads these yet. An
 # empty list grants nobody: its Discord role does not exist yet.
-["live:admin"]
-roles = [
+"live:admin" = [
   # TODO: a new "Live Admin" role
 ]
 
-["live:check-in"]
-roles = [
+"live:check-in" = [
   # TODO: a new "Check-in Helpers" role
 ]
 
-["volunteers:admin"]
-roles = [
+"volunteers:admin" = [
   # TODO: a new role
 ]
 
-["volunteers:volunteer"]
-roles = [
+"volunteers:volunteer" = [
   "787122659850321932", # Volunteer
 ]
