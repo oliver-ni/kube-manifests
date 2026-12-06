@@ -27,3 +27,21 @@
 "lemon:proctor" = [
   "837745835600511016", # Proctor
 ]
+
+# live.berkeley.mt and volunteers.berkeley.mt. Neither app reads these yet. An
+# empty list grants nobody: its Discord role does not exist yet.
+"live:admin" = [
+  # TODO: a new "Live Admin" role
+]
+
+"live:check-in" = [
+  # TODO: a new "Check-in Helpers" role
+]
+
+"volunteers:admin" = [
+  # TODO: a new role
+]
+
+"volunteers:volunteer" = [
+  "787122659850321932", # Volunteer
+]
