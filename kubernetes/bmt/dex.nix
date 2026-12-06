@@ -46,7 +46,17 @@ let
     # One entry per app, with its secret as a key in the `dex` Secret:
     #   { id = "volunteers"; name = "Volunteers"; secretEnv = "VOLUNTEERS_CLIENT_SECRET";
     #     redirectURIs = [ "https://volunteers.berkeley.mt/auth/callback" ]; }
-    staticClients = [ ];
+    staticClients = [
+      {
+        id = "lemon";
+        name = "Lemon";
+        secretEnv = "LEMON_CLIENT_SECRET";
+        redirectURIs = [
+          "https://lemon.berkeley.mt/api/auth/callback"
+          "https://localhost:8443/api/auth/callback"
+        ];
+      }
+    ];
   };
 
   userinfo = builtins.readFile ./dex-discord-userinfo.py;
@@ -151,6 +161,7 @@ in
     # Filled in from Vault.
     v1.Secret.dex.stringData = {
       DISCORD_CLIENT_SECRET = "";
+      LEMON_CLIENT_SECRET = "";
     };
 
     # Signing keys and refresh tokens.
