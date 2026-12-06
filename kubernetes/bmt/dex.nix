@@ -1,55 +1,11 @@
-# OIDC provider at id.berkeley.mt.
-#
-# Dex has no users of its own: Discord is the only login, and the ID token's
-# `groups` claim carries the member's role IDs in the BMT server.
+# OIDC provider at id.berkeley.mt. The Dex config, the permission map and the
+# Discord helper live in berkeleymt/id.berkeley.mt, which builds the image.
 
 { ... }:
 
 let
   host = "id.berkeley.mt";
   port = 5556;
-
-  config = builtins.toJSON {
-    issuer = "https://${host}";
-
-    # The cluster is IPv6-only.
-    web.http = "[::]:${toString port}";
-
-    storage = {
-      type = "sqlite3";
-      config.file = "/var/dex/dex.db";
-    };
-
-    oauth2.skipApprovalScreen = true;
-
-    connectors = [{
-      type = "oauth";
-      id = "discord";
-      name = "Discord";
-
-      config = {
-        # Same Discord app as webview and guts-scoreboard.
-        clientID = "1108551511233011764";
-        # Dex fills this in from its environment at startup.
-        clientSecret = "$DISCORD_CLIENT_SECRET";
-        redirectURI = "https://${host}/callback";
-        scopes = [ "identify" "email" "guilds.members.read" ];
-
-        authorizationURL = "https://discord.com/oauth2/authorize";
-        tokenURL = "https://discord.com/api/oauth2/token";
-        # The discord-userinfo sidecar, which adds the roles Discord's own
-        # userinfo call leaves out.
-        userInfoURL = "http://[::1]:8081/";
-      };
-    }];
-
-    # One entry per app, with its secret as a key in the `dex` Secret:
-    #   { id = "volunteers"; name = "Volunteers"; secretEnv = "VOLUNTEERS_CLIENT_SECRET";
-    #     redirectURIs = [ "https://volunteers.berkeley.mt/auth/callback" ]; }
-    staticClients = [ ];
-  };
-
-  userinfo = builtins.readFile ./dex-discord-userinfo.py;
 in
 {
   namespaces.bmt-auth.resources = {
@@ -60,50 +16,32 @@ in
 
       template = {
         metadata.labels.app = "dex";
-        # Both files are subPath mounts, so the pod only sees changes on restart.
-        metadata.annotations."checksum/config" = builtins.hashString "sha256" (config + userinfo);
 
         spec = {
+          # One image, run twice: Dex and its Discord helper.
           containers.dex = {
-            image = "ghcr.io/dexidp/dex:v2.46.1";
-            command = [ "dex" "serve" "/etc/dex/config.yaml" ];
+            image = "ghcr.io/berkeleymt/id.berkeley.mt:latest";
+            imagePullPolicy = "Always";
             ports = [{ containerPort = port; }];
             envFrom = [{ secretRef.name = "dex"; }];
 
-            volumeMounts = [
-              {
-                name = "dex-data";
-                mountPath = "/var/dex";
-              }
-              {
-                name = "dex-config";
-                mountPath = "/etc/dex/config.yaml";
-                subPath = "config.yaml";
-                readOnly = true;
-              }
-            ];
+            volumeMounts = [{
+              name = "dex-data";
+              mountPath = "/var/dex";
+            }];
 
             readinessProbe.httpGet = { path = "/healthz"; inherit port; };
           };
 
           containers.discord-userinfo = {
-            image = "python:3.13-alpine";
-            command = [ "python" "/app/userinfo.py" ];
-            # The BMT server, whose role IDs end up in `groups`.
-            env.DISCORD_GUILD_ID.value = "786701065856221205";
-
-            volumeMounts = [{
-              name = "dex-config";
-              mountPath = "/app/userinfo.py";
-              subPath = "userinfo.py";
-              readOnly = true;
-            }];
+            image = "ghcr.io/berkeleymt/id.berkeley.mt:latest";
+            imagePullPolicy = "Always";
+            command = [ "python3" "/app/app.py" ];
           };
 
-          volumes = {
-            dex-data.persistentVolumeClaim.claimName = "dex-data";
-            dex-config.configMap.name = "dex";
-          };
+          imagePullSecrets = [{ name = "ghcr-auth"; }];
+
+          volumes.dex-data.persistentVolumeClaim.claimName = "dex-data";
 
           securityContext = {
             runAsUser = 1001;
@@ -143,9 +81,9 @@ in
       };
     };
 
-    v1.ConfigMap.dex.data = {
-      "config.yaml" = config;
-      "userinfo.py" = userinfo;
+    v1.Secret.ghcr-auth = {
+      type = "kubernetes.io/dockerconfigjson";
+      stringData.".dockerconfigjson" = "";
     };
 
     # Filled in from Vault.
