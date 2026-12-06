@@ -43,7 +43,7 @@ let
       };
     }];
 
-    # One entry per app, with its secret as a key in the `dex` Secret:
+    # One entry per app, with its secret as a key in the `dex-clients` Secret:
     #   { id = "volunteers"; name = "Volunteers"; secretEnv = "VOLUNTEERS_CLIENT_SECRET";
     #     redirectURIs = [ "https://volunteers.berkeley.mt/auth/callback" ]; }
     staticClients = [
@@ -78,7 +78,10 @@ in
             image = "ghcr.io/dexidp/dex:v2.46.1";
             command = [ "dex" "serve" "/etc/dex/config.yaml" ];
             ports = [{ containerPort = port; }];
-            envFrom = [{ secretRef.name = "dex"; }];
+            envFrom = [
+              { secretRef.name = "dex"; }
+              { secretRef.name = "dex-clients"; }
+            ];
 
             volumeMounts = [
               {
@@ -161,6 +164,11 @@ in
     # Filled in from Vault.
     v1.Secret.dex.stringData = {
       DISCORD_CLIENT_SECRET = "";
+    };
+
+    # The apps' client secrets, apart from the Discord one so an app's
+    # maintainer can be given theirs without it. Filled in from Vault.
+    v1.Secret.dex-clients.stringData = {
       LEMON_CLIENT_SECRET = "";
     };
 
