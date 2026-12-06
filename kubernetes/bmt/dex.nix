@@ -1,8 +1,8 @@
 # OIDC provider at id.berkeley.mt.
 #
 # Dex has no users of its own: Discord is the only login, and the ID token's
-# `groups` claim carries the member's permissions, which dex-permissions.toml
-# maps from their roles in the BMT server.
+# `groups` claim carries the member's permissions, which the helper maps from
+# their roles in the BMT server (permissions.toml in berkeleymt/id.berkeley.mt).
 
 { ... }:
 
@@ -59,8 +59,6 @@ let
       }
     ];
   };
-
-  permissions = builtins.readFile ./dex-permissions.toml;
 in
 {
   namespaces.bmt-auth.resources = {
@@ -71,8 +69,8 @@ in
 
       template = {
         metadata.labels.app = "dex";
-        # Both files are subPath mounts, so the pod only sees changes on restart.
-        metadata.annotations."checksum/config" = builtins.hashString "sha256" (config + permissions);
+        # A subPath mount, so the pod only sees changes on restart.
+        metadata.annotations."checksum/config" = builtins.hashString "sha256" config;
 
         spec = {
           containers.dex = {
@@ -105,14 +103,6 @@ in
             imagePullPolicy = "Always";
             # The BMT server, whose roles grant the permissions.
             env.DISCORD_GUILD_ID.value = "786701065856221205";
-            env.PERMISSIONS_FILE.value = "/etc/permissions.toml";
-
-            volumeMounts = [{
-              name = "dex-config";
-              mountPath = "/etc/permissions.toml";
-              subPath = "permissions.toml";
-              readOnly = true;
-            }];
           };
 
           imagePullSecrets = [{ name = "ghcr-auth"; }];
@@ -160,10 +150,7 @@ in
       };
     };
 
-    v1.ConfigMap.dex.data = {
-      "config.yaml" = config;
-      "permissions.toml" = permissions;
-    };
+    v1.ConfigMap.dex.data."config.yaml" = config;
 
     v1.Secret.ghcr-auth = {
       type = "kubernetes.io/dockerconfigjson";
