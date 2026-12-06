@@ -1,0 +1,11 @@
+# What apps check for in the `groups` claim, and the Discord roles in the BMT
+# server that grant each one. Any one of the roles is enough; several
+# permissions can share a role.
+
+"webview:access" = [
+  "1532248559892566016", # Webview Access
+]
+
+"guts:admin" = [
+  "1560547774196355072", # Guts Site Admin
+]
