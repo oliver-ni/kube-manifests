@@ -24,23 +24,31 @@ let
     oauth2.skipApprovalScreen = true;
 
     connectors = [{
-      type = "oauth";
+      # Not `oauth`: only this connector refreshes. When an app redeems its
+      # refresh token, Dex refreshes the Discord login and asks the helper
+      # again, so the new ID token carries the member's current permissions.
+      type = "oidc";
       id = "discord";
       name = "Discord";
 
       config = {
+        issuer = "https://discord.com";
         # Same Discord app as webview and guts-scoreboard.
         clientID = "1108551511233011764";
         # Dex fills this in from its environment at startup.
         clientSecret = "$DISCORD_CLIENT_SECRET";
         redirectURI = "https://${host}/callback";
+        # Dex adds `openid`.
         scopes = [ "identify" "email" "guilds.members.read" ];
 
-        authorizationURL = "https://discord.com/oauth2/authorize";
-        tokenURL = "https://discord.com/api/oauth2/token";
         # The discord-userinfo sidecar (berkeleymt/id.berkeley.mt), which adds
         # the permissions Discord's own userinfo call knows nothing about.
-        userInfoURL = "http://[::1]:8081/";
+        getUserInfo = true;
+        providerDiscoveryOverrides.userInfoURL = "http://[::1]:8081/";
+        userNameKey = "user_name";
+        # Off by default because an upstream could claim any group; ours come
+        # from the sidecar.
+        insecureEnableGroups = true;
       };
     }];
 
@@ -74,7 +82,9 @@ in
 
         spec = {
           containers.dex = {
-            image = "ghcr.io/dexidp/dex:v2.46.1";
+            # master as of 2026-12-01. v2.46.1 hangs on the second refresh of a
+            # login (dexidp/dex#5017); go back to a tag once v2.46.2 is out.
+            image = "ghcr.io/dexidp/dex@sha256:ac1aaa0d8326f2e24aa9583beb3c0cb9ea6d45ca8ff70bbdb5a00d12704fe2b6";
             command = [ "dex" "serve" "/etc/dex/config.yaml" ];
             ports = [{ containerPort = port; }];
             envFrom = [
