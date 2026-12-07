@@ -96,11 +96,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1795075104,
-        "narHash": "sha256-0HBYQXjRHsMJNcY2fH2Hj3h7/ZhaOPIaMdhWejpP//o=",
+        "lastModified": 1796634463,
+        "narHash": "sha256-e0Hbg01Ogk5Snt8Ge0e/Y6aU8onPx9qVno2dIkoUCsg=",
         "owner": "oliver-ni",
         "repo": "transpire",
-        "rev": "b9ab7d378b29041d2e72821fae164abc7e9de2b2",
+        "rev": "947c1bfec46f18ebde73db3d6316ec77391a1f2a",
         "type": "github"
       },
       "original": {
