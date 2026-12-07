@@ -9,13 +9,9 @@ let
     TR_SITE_ID = "pw.berkeley.mt";
     # pw.* sits behind Cloudflare, which overwrites this header.
     TR_CLIENT_IP_HEADERS = "cf-connecting-ip";
-    DISCORD_CLIENT_ID = "1108551511233011764";
-    DISCORD_GUILD_ID = "786701065856221205";
-    DISCORD_REQUIRED_ROLE_IDS = "1532248559892566016";
-    DISCORD_REDIRECT_URI = "https://pw.berkeley.mt/api/auth/discord/callback";
-    # Login through id.berkeley.mt (the `webview` client in dex.nix), beside
-    # the direct Discord login above. The groups are the permissions in
-    # permissions.toml in berkeleymt/id.berkeley.mt.
+    # The only login: through id.berkeley.mt (the `webview` client in
+    # dex.nix). The groups are the permissions in permissions.toml in
+    # berkeleymt/id.berkeley.mt.
     OIDC_ISSUER = "https://id.berkeley.mt";
     OIDC_CLIENT_ID = "webview";
     OIDC_REQUIRED_GROUPS = "webview:access";
@@ -75,8 +71,6 @@ in
       GITHUB_APP_ID = "";
       GITHUB_APP_PRIVATE_KEY = "";
       GITHUB_APP_INSTALLATION_ID = "";
-      DISCORD_CLIENT_SECRET = "";
-      DISCORD_BOT_TOKEN = "";
       # Same value as WEBVIEW_CLIENT_SECRET in bmt-auth's `dex-clients`.
       OIDC_CLIENT_SECRET = "";
     };
