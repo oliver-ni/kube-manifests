@@ -10,6 +10,8 @@ spec:
       app: webview
   template:
     metadata:
+      annotations:
+        checksum/env: 92aa190ac3dc31a0e643dafcc5df501c7337098d3ff77b536de5595afa28fc83
       labels:
         app: webview
     spec:
