@@ -65,6 +65,12 @@ let
           "https://localhost:8443/api/auth/callback"
         ];
       }
+      {
+        id = "webview";
+        name = "Webview";
+        secretEnv = "WEBVIEW_CLIENT_SECRET";
+        redirectURIs = [ "https://pw.berkeley.mt/api/auth/oidc/callback" ];
+      }
     ];
   };
 in
@@ -176,6 +182,7 @@ in
     # maintainer can be given theirs without it. Filled in from Vault.
     v1.Secret.dex-clients.stringData = {
       LEMON_CLIENT_SECRET = "";
+      WEBVIEW_CLIENT_SECRET = "";
     };
 
     # Signing keys and refresh tokens.

@@ -54,6 +54,14 @@
       DISCORD_GUILD_ID = "786701065856221205";
       DISCORD_REQUIRED_ROLE_IDS = "1532248559892566016";
       DISCORD_REDIRECT_URI = "https://pw.berkeley.mt/api/auth/discord/callback";
+      # Login through id.berkeley.mt (the `webview` client in dex.nix), beside
+      # the direct Discord login above. The groups are the permissions in
+      # permissions.toml in berkeleymt/id.berkeley.mt.
+      OIDC_ISSUER = "https://id.berkeley.mt";
+      OIDC_CLIENT_ID = "webview";
+      OIDC_REQUIRED_GROUPS = "webview:access";
+      OIDC_NAME = "BMT Discord";
+      OIDC_REDIRECT_URI = "https://pw.berkeley.mt/api/auth/oidc/callback";
     };
 
     v1.Secret.webview.stringData = {
@@ -64,6 +72,8 @@
       GITHUB_APP_INSTALLATION_ID = "";
       DISCORD_CLIENT_SECRET = "";
       DISCORD_BOT_TOKEN = "";
+      # Same value as WEBVIEW_CLIENT_SECRET in bmt-auth's `dex-clients`.
+      OIDC_CLIENT_SECRET = "";
     };
 
     v1.Secret.ghcr-auth = {
