@@ -14,6 +14,7 @@ spec:
     metadata:
       annotations:
         checksum/config: f8e096b44af2f81cb702e7ffeef49cb6838f58c3154f117879546812b8ebdb89
+        restarted-at: 2026-12-07
       labels:
         app: dex
     spec:
