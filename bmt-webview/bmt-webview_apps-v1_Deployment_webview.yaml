@@ -11,7 +11,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/env: 92aa190ac3dc31a0e643dafcc5df501c7337098d3ff77b536de5595afa28fc83
+        checksum/env: 452f3bfebdd266db8e52896a80f1c2d9b0d9584f40ff23bbdee8ae071922c79f
       labels:
         app: webview
     spec:
