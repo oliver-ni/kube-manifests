@@ -85,6 +85,9 @@ in
         metadata.labels.app = "dex";
         # A subPath mount, so the pod only sees changes on restart.
         metadata.annotations."checksum/config" = builtins.hashString "sha256" config;
+        # The helper's image is `latest`, which is only pulled when the pod starts.
+        # Change this date to restart the pod after a new image is published.
+        metadata.annotations."restarted-at" = "2026-12-07";
 
         spec = {
           containers.dex = {
