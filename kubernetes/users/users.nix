@@ -47,11 +47,24 @@ in
     "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
   };
 
+  namespaces.bmt-volunteers.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
+  };
+
+  namespaces.checkmate.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
+  };
+
   namespaces.devin-discord.resources = {
     "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
   };
 
   namespaces.icmt-webview.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
+  };
+
+  namespaces.lemon.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
     "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
   };
 

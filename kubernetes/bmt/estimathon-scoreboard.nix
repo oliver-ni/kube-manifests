@@ -25,9 +25,9 @@
               OIDC_ISSUER_URL.value = "https://contestdojo.com/api/oidc";
               OIDC_REDIRECT_URI.value = "https://estimathon.berkeley.mt/api/student/callback";
 
-              # Only students registered for the BmMT 2026 event may log in.
-              # TODO: set to the real BmMT 2026 ContestDojo event ID (empty = gate off).
-              CONTESTDOJO_EVENT_ID.value = "YXLHTTg2mkC0RyWEXpVz";
+              # Only students registered for this ContestDojo event may log in
+              # (empty = gate off). Currently BMT 2026 Online.
+              CONTESTDOJO_EVENT_ID.value = "4OygedcjUsZZLpvi9C9q";
             };
             envFrom = [{ secretRef.name = "estimathon-scoreboard"; }];
             resources = {
