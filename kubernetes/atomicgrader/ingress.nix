@@ -14,6 +14,7 @@
             { path = "/graphql"; pathType = "Prefix"; backend.service = { name = "ag-otter"; port.number = 80; }; }
             { path = "/auth"; pathType = "Prefix"; backend.service = { name = "ag-otter"; port.number = 80; }; }
             { path = "/api/exam"; pathType = "Prefix"; backend.service = { name = "ag-otter"; port.number = 80; }; }
+            { path = "/mcp"; pathType = "Exact"; backend.service = { name = "ag-otter"; port.number = 80; }; }
             { path = "/admin"; pathType = "Prefix"; backend.service = { name = "ag-otter"; port.number = 80; }; }
             { path = "/silk"; pathType = "Prefix"; backend.service = { name = "ag-otter"; port.number = 80; }; }
             { path = "/media"; pathType = "Prefix"; backend.service = { name = "ag-assets"; port.number = 80; }; }
