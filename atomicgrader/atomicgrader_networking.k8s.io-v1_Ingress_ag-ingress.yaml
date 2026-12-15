@@ -37,6 +37,13 @@ spec:
             name: ag-otter
             port:
               number: 80
+        path: /mcp
+        pathType: Exact
+      - backend:
+          service:
+            name: ag-otter
+            port:
+              number: 80
         path: /admin
         pathType: Prefix
       - backend:
