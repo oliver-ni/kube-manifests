@@ -71,6 +71,12 @@ let
         secretEnv = "WEBVIEW_CLIENT_SECRET";
         redirectURIs = [ "https://pw.berkeley.mt/api/auth/oidc/callback" ];
       }
+      {
+        id = "typst";
+        name = "Typst";
+        secretEnv = "TYPST_CLIENT_SECRET";
+        redirectURIs = [ "https://typst.berkeley.mt/auth/callback" ];
+      }
     ];
   };
 in
@@ -186,6 +192,7 @@ in
     v1.Secret.dex-clients.stringData = {
       LEMON_CLIENT_SECRET = "";
       WEBVIEW_CLIENT_SECRET = "";
+      TYPST_CLIENT_SECRET = "";
     };
 
     # Signing keys and refresh tokens.
