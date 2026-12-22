@@ -66,6 +66,15 @@ let
         ];
       }
       {
+        id = "live";
+        name = "Live";
+        secretEnv = "LIVE_CLIENT_SECRET";
+        redirectURIs = [
+          "https://live.berkeley.mt/admin/api/callback"
+          "http://localhost:3003/admin/api/callback"
+        ];
+      }
+      {
         id = "webview";
         name = "Webview";
         secretEnv = "WEBVIEW_CLIENT_SECRET";
@@ -185,6 +194,7 @@ in
     # maintainer can be given theirs without it. Filled in from Vault.
     v1.Secret.dex-clients.stringData = {
       LEMON_CLIENT_SECRET = "";
+      LIVE_CLIENT_SECRET = "";
       WEBVIEW_CLIENT_SECRET = "";
     };
 
