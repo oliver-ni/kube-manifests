@@ -40,19 +40,47 @@ in
   };
 
   namespaces.bmt-webview.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
     "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
   };
 
   namespaces.bmt-jirav.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
     "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
   };
 
   namespaces.bmt-guts-scoreboard.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
     "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
   };
 
   namespaces.bmt-volunteers.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
     "rbac.authorization.k8s.io/v1".RoleBinding.toraora = roleBinding "toraora" "admin";
+  };
+
+  namespaces.bmt-contestdojo-verifier-bot.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
+  };
+
+  namespaces.bmt-discord-bot.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
+  };
+
+  namespaces.bmt-ops-dashboard.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
+  };
+
+  namespaces.bmt-outline.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
+  };
+
+  namespaces.bmt-stickers.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
+  };
+
+  namespaces.bmt-vaultwarden.resources = {
+    "rbac.authorization.k8s.io/v1".RoleBinding.iancheung = roleBinding "iancheung" "admin";
   };
 
   namespaces.checkmate.resources = {
