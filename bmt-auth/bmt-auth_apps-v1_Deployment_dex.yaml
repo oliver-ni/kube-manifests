@@ -13,7 +13,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 81dff81855244cc9d0cf8d581192c035cb7c122ad384cef23b2622e858f0542c
+        checksum/config: 21cf81bd7d8ab64e1491252fe72f1ae8ee022d8c879cc7b8096593a568d104a8
         restarted-at: 2026-12-07
       labels:
         app: dex
