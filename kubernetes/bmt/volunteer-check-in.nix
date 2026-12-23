@@ -43,7 +43,7 @@
     };
 
     v1.Secret.volunteers.stringData = {
-      ADMIN_PASSWORD = "";
+      VOLUNTEERS_CLIENT_SECRET = "";
       GOOGLE_CLIENT_ID = "";
       GOOGLE_CLIENT_SECRET = "";
     };

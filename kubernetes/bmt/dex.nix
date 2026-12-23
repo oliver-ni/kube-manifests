@@ -75,6 +75,15 @@ let
         ];
       }
       {
+        id = "volunteers";
+        name = "Volunteers";
+        secretEnv = "VOLUNTEERS_CLIENT_SECRET";
+        redirectURIs = [
+          "https://volunteers.berkeley.mt/api/auth/discord/callback"
+          "http://localhost:3000/api/auth/discord/callback"
+        ];
+      }
+      {
         id = "webview";
         name = "Webview";
         secretEnv = "WEBVIEW_CLIENT_SECRET";
@@ -195,6 +204,7 @@ in
     v1.Secret.dex-clients.stringData = {
       LEMON_CLIENT_SECRET = "";
       LIVE_CLIENT_SECRET = "";
+      VOLUNTEERS_CLIENT_SECRET = "";
       WEBVIEW_CLIENT_SECRET = "";
     };
 
